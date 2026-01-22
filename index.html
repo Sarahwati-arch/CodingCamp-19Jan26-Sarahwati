@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Todo List</h1>
+      <p class="sub">Add tasks, set due date, filter, and delete.</p>
+    </header>
+
+    <section class="card">
+      <form id="todoForm" class="form" autocomplete="off" novalidate>
+        <div class="row">
+          <div class="field grow">
+            <label for="taskInput">Task</label>
+            <input id="taskInput" type="text" placeholder="Add a todo..." maxlength="80" />
+          </div>
+
+          <div class="field">
+            <label for="dateInput">Due Date</label>
+            <input id="dateInput" type="date" />
+          </div>
+
+          <button id="addBtn" type="submit" class="btn primary" aria-label="Add task">+</button>
+        </div>
+
+        <div class="row meta">
+          <div class="field">
+            <label for="filterSelect">Filter</label>
+            <select id="filterSelect">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+              <option value="overdue">Overdue</option>
+            </select>
+          </div>
+
+          <div class="field grow">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" type="text" placeholder="Search task..." />
+          </div>
+
+          <button id="deleteAllBtn" type="button" class="btn danger">Delete All</button>
+        </div>
+
+        <p id="errorBox" class="error" role="alert" aria-live="polite"></p>
+      </form>
+
+      <div class="tableWrap">
+        <table class="table" aria-label="Todo table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th class="right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="todoTbody">
+            <tr class="emptyRow">
+              <td colspan="4">No task found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="footer">
+        <span id="countInfo">0 tasks</span>
+        <span class="hint">Tip: click checkbox to complete.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
